@@ -1,0 +1,32 @@
+# Docs website: GitHub Pages renders these Markdown pages as they are (Settings → Pages → Deploy from a branch,
+# branch main, folder /docs). No build step of ours: the pages stay the single source for people, agents
+# (llms.txt) and the site. Links between .md files become page links (jekyll-relative-links).
+title: AjroudSoftwares Admin Bundle
+description: Admin generator for Symfony 8 - Bootstrap 5.3, dark mode, right-to-left, multilingual, no satellite bundles.
+remote_theme: just-the-docs/just-the-docs@v0.10.1
+plugins:
+  - jekyll-remote-theme
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+search_enabled: true
+color_scheme: light
+aux_links:
+  GitHub: https://github.com/AjroudSoftwares/admin-bundle
+exclude:
+  - examples/
+# Sidebar order: sections in reading order, pages by title within a section.
+defaults:
+  - scope: { path: "getting-started" }
+    values: { nav_order: 1 }
+  - scope: { path: "how-to" }
+    values: { nav_order: 2 }
+  - scope: { path: "reference" }
+    values: { nav_order: 3 }
+  - scope: { path: "concepts" }
+    values: { nav_order: 4 }
+  - scope: { path: "decisions" }
+    values: { nav_order: 5 }
+  - scope: { path: "index.md" }
+    values: { nav_order: 0 }
