@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## Unreleased
 
+## 0.1.4 - 2026-12-06
+
+### Fixed
+- Docs website: pages use the theme's layout (sidebar, search); GitHub's own build added it through a plugin that Jekyll 4 doesn't have.
+
 ## 0.1.3 - 2026-12-06
 
 ### Fixed
