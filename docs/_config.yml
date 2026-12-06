@@ -1,11 +1,11 @@
-# Docs website: GitHub Pages renders these Markdown pages as they are (Settings → Pages → Deploy from a branch,
-# branch main, folder /docs). No build step of ours: the pages stay the single source for people, agents
-# (llms.txt) and the site. Links between .md files become page links (jekyll-relative-links).
+# Docs website: .github/workflows/pages.yml builds these Markdown pages with Jekyll 4 (docs/Gemfile) and publishes
+# them on GitHub Pages (Settings → Pages → Source: GitHub Actions). The pages stay the single source for people,
+# agents (llms.txt) and the site. Links between .md files become page links (jekyll-relative-links).
+# Liquid is off for every page: Twig examples use the same {% %} delimiters (decision 0008).
 title: AjroudSoftwares Admin Bundle
 description: Admin generator for Symfony 8 - Bootstrap 5.3, dark mode, right-to-left, multilingual, no satellite bundles.
-remote_theme: just-the-docs/just-the-docs@v0.10.1
+theme: just-the-docs
 plugins:
-  - jekyll-remote-theme
   - jekyll-relative-links
 relative_links:
   enabled: true
@@ -16,8 +16,13 @@ aux_links:
   GitHub: https://github.com/AjroudSoftwares/admin-bundle
 exclude:
   - examples/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
 # Sidebar order: sections in reading order, pages by title within a section.
 defaults:
+  - scope: { path: "" }
+    values: { render_with_liquid: false }
   - scope: { path: "getting-started" }
     values: { nav_order: 1 }
   - scope: { path: "how-to" }

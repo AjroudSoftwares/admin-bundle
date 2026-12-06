@@ -15,5 +15,5 @@ related: [concepts/design-rules.md]
   - Examples are real files in `docs/examples/`, copied into pages by `bin/docs-generate`, and loaded by the test app.
   - Reference pages are generated from the code where possible (configuration, routes, Twig blocks, translation keys).
   - `bin/docs-generate --check` runs in `composer check`: stale or invalid docs fail the build.
-  - The website is GitHub Pages rendering `docs/` as is (`docs/_config.yml`, just-the-docs theme): no second source, no build step of ours.
+  - The website is GitHub Pages rendering `docs/` as is (`docs/_config.yml`, just-the-docs theme): no second source. (Built by a small Jekyll 4 workflow since [0008](0008-docs-site-jekyll-4.md), so Twig examples are not read as Liquid.)
 - **Consequences:** every feature costs a recipe, a reference entry and an example. In return, docs stay true, and an agent finds the right page from one index.

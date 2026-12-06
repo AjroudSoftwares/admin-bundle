@@ -264,7 +264,7 @@ final class DocsGenerator
                     return $m[0];
                 }
 
-                return \sprintf("<!-- example: %s -->\n```%s\n%s\n```", $m[1], $m[2], rtrim((string) file_get_contents($file)));
+                return \sprintf("<!-- example: %s -->\n```%s\n%s\n```", $m[1], $m[2], rtrim(str_replace("\r\n", "\n", (string) file_get_contents($file))));
             },
             $content,
         );

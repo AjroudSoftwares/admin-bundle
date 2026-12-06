@@ -2085,7 +2085,7 @@ ajroud_admin:
   - Examples are real files in `docs/examples/`, copied into pages by `bin/docs-generate`, and loaded by the test app.
   - Reference pages are generated from the code where possible (configuration, routes, Twig blocks, translation keys).
   - `bin/docs-generate --check` runs in `composer check`: stale or invalid docs fail the build.
-  - The website is GitHub Pages rendering `docs/` as is (`docs/_config.yml`, just-the-docs theme): no second source, no build step of ours.
+  - The website is GitHub Pages rendering `docs/` as is (`docs/_config.yml`, just-the-docs theme): no second source. (Built by a small Jekyll 4 workflow since [0008](0008-docs-site-jekyll-4.md), so Twig examples are not read as Liquid.)
 - **Consequences:** every feature costs a recipe, a reference entry and an example. In return, docs stay true, and an agent finds the right page from one index.
 
 
@@ -2097,3 +2097,13 @@ ajroud_admin:
 - **Context:** the plan said pages would open in modals through Turbo Frames. Turbo brings a navigation model (Drive, frames, streams) the admin does not otherwise need, about 30 KB of JavaScript, and rules of its own (redirect handling, frame ids) that every page template would have to follow.
 - **Decision:** a link with `data-admin-modal` makes admin.js fetch its page with the header `X-Admin-Modal`. Pages extend `admin_layout()`, which then returns `_modal.html.twig` (title and content, no sidebar), so **the same template** serves the full page and the dialog. Forms in the dialog are submitted by fetch; a successful save, delete or action answers `204` with the next URL in `X-Admin-Modal-Done`, and the page goes there. Without JavaScript, the links open the full page.
 - **Consequences:** about 80 lines of JavaScript, no dependency, no new rules for templates. Scripts of a page (rich text, autocomplete) are not started inside a dialog yet: dialogs are used for confirmations and short forms.
+
+
+<!-- source: docs/decisions/0008-docs-site-jekyll-4.md -->
+
+# 0008: Docs website built with Jekyll 4 by a workflow
+
+- **Status:** accepted, 2026-12-06. Amends [0006](0006-docs-for-people-and-agents.md) ("no build step of ours").
+- **Context:** GitHub Pages' built-in build (Jekyll 3) runs every Markdown page through Liquid. Twig uses the same `{% %}` and `{{ }}` delimiters, so the first Twig example (`{% extends %}`) failed the build. Jekyll 3 cannot turn Liquid off; `{% raw %}` around every example would show up in the files people and agents read on GitHub and in `vendor/`.
+- **Decision:** `.github/workflows/pages.yml` builds `docs/` with Jekyll 4 (`docs/Gemfile`, just-the-docs) and `render_with_liquid: false` for every page, then publishes it with the official Pages actions. Repository setting: Pages → Source: GitHub Actions.
+- **Consequences:** the Markdown stays the single source, untouched. Pages can never use Liquid (they don't need it). One small workflow to keep; it runs only when `docs/` changes.

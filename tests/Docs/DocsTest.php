@@ -27,7 +27,7 @@ final class DocsTest extends KernelTestCase
 
     public function testEveryTwigFunctionIsDocumented(): void
     {
-        $page = (string) file_get_contents(self::ROOT . '/docs/reference/twig-functions.md');
+        $page = str_replace("\r\n", "\n", (string) file_get_contents(self::ROOT . '/docs/reference/twig-functions.md'));
         self::bootKernel();
         $twig = self::getContainer()->get('twig');
         $this->assertInstanceOf(Environment::class, $twig);
@@ -40,7 +40,7 @@ final class DocsTest extends KernelTestCase
 
     public function testEveryClassIsDocumentedOrInternal(): void
     {
-        $page = (string) file_get_contents(self::ROOT . '/docs/reference/php-api.md');
+        $page = str_replace("\r\n", "\n", (string) file_get_contents(self::ROOT . '/docs/reference/php-api.md'));
         $iterator = new \RecursiveIteratorIterator(new \RecursiveDirectoryIterator(self::ROOT . '/src', \FilesystemIterator::SKIP_DOTS));
         $checked = 0;
         foreach ($iterator as $file) {

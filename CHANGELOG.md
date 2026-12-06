@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-06
+
+### Fixed
+- Docs website: GitHub Pages' own Jekyll 3 build read the Twig examples as Liquid and failed. `.github/workflows/pages.yml` now builds `docs/` with Jekyll 4 and Liquid off (decision 0008); set Settings → Pages → Source to GitHub Actions.
+- `bin/docs-generate` and the docs tests ignore Windows line endings (a checkout with `core.autocrlf` no longer makes the docs "stale").
+
 ## 0.1.1 - 2026-12-06
 
 ### Fixed

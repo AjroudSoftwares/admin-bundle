@@ -57,3 +57,4 @@ Admin generator for Symfony 8: Bootstrap 5.3, dark mode, right-to-left, multilin
 - [0005: One fields() method per admin](decisions/0005-one-fields-method.md): Why an admin declares each field once, with where it appears, instead of separate list, form, filter and show methods.
 - [0006: Documentation for people and AI agents](decisions/0006-docs-for-people-and-agents.md): Why the docs have AGENTS.md and llms.txt entry points, one kind of page per question, tested examples and generated reference.
 - [0007: Own dialogs instead of Turbo Frames](decisions/0007-own-dialogs.md): Why pages open in dialogs with a small built-in script and a bare layout, instead of depending on Turbo.
+- [0008: Docs website built with Jekyll 4 by a workflow](decisions/0008-docs-site-jekyll-4.md): Why the docs website is built by a GitHub Actions workflow with Liquid turned off, instead of GitHub Pages' own Jekyll 3 build.
