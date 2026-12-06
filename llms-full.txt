@@ -1970,7 +1970,8 @@ These rules settle design questions. A change that breaks one needs a new decisi
 | **M4a Dashboard** | `DashboardInterface`: stat cards with trend, Chart.js charts, latest-record tables, links; each widget loaded on its own, optional cache and role | ✅ in 0.1-dev |
 | **M4b Pages** | Custom pages with the admin layout (documented, example tested), `topbar_items` block, multiple choices | ✅ in 0.1-dev |
 | **M5a Switch** | Pieces for replacing Sonata in a real app: dashboard fallback for users with an admin-specific role, `AdminUrls`, `AdminResponse`, confirmation blocks | ✅ in 0.1-dev |
-| **M5b 1.0** | Docs website (GitHub Pages from `docs/`), Sonata migration guide, public release | guide and site config done; release next |
+| **M5b Release** | Docs website (GitHub Pages from `docs/`), Sonata migration guide, public release | ✅ 0.1.0 |
+| **1.0** | Stable API (Semantic Versioning), after use in production | next |
 
 
 <!-- source: docs/concepts/template-resolution.md -->

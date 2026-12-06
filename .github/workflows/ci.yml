@@ -18,7 +18,7 @@ jobs:
         php: ['8.5']
         dependencies: [highest, lowest]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
@@ -27,5 +27,9 @@ jobs:
       - uses: ramsey/composer-install@v3
         with:
           dependency-versions: ${{ matrix.dependencies }}
-      # PHPStan (max), PHPUnit, and the documentation check (generated files current, examples run).
-      - run: composer check
+      # Highest versions: PHPStan (max), PHPUnit and the documentation check (generated files current, examples run).
+      - if: matrix.dependencies == 'highest'
+        run: composer check
+      # Lowest versions: the tests only. Static analysis is judged by today's PHPStan and stubs, not the oldest ones.
+      - if: matrix.dependencies == 'lowest'
+        run: vendor/bin/phpunit

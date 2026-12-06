@@ -4,6 +4,12 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## Unreleased
 
+## 0.1.1 - 2026-12-06
+
+### Fixed
+- `doctrine/dbal` is now a direct requirement (`^4.5`): the bundle uses its classes, and older 4.x versions fail with Symfony 8.1's Doctrine bridge.
+- CI: the lowest-dependencies job runs the tests only (PHPStan judges the highest versions); `symfony/error-handler` `^8.1.5` in development, the first version whose handlers are cleaned up between tests.
+
 ## 0.1.0 - 2026-12-05
 
 First public release. Built for the back office of [ajroudsoftwares.tn](https://ajroudsoftwares.tn), where it replaces Sonata Admin.
