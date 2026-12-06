@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## Unreleased
 
+## 0.1.3 - 2026-12-06
+
+### Fixed
+- Docs website: Liquid is off only for the documentation pages, not for the theme's stylesheets (the 0.1.2 build failed on them). Build checked locally with the workflow's Jekyll 4.
+
 ## 0.1.2 - 2026-12-06
 
 ### Fixed

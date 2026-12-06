@@ -1,7 +1,7 @@
 # Docs website: .github/workflows/pages.yml builds these Markdown pages with Jekyll 4 (docs/Gemfile) and publishes
 # them on GitHub Pages (Settings → Pages → Source: GitHub Actions). The pages stay the single source for people,
 # agents (llms.txt) and the site. Links between .md files become page links (jekyll-relative-links).
-# Liquid is off for every page: Twig examples use the same {% %} delimiters (decision 0008).
+# Liquid is off for our pages (not the theme's files): Twig examples use the same {% %} delimiters (decision 0008).
 title: AjroudSoftwares Admin Bundle
 description: Admin generator for Symfony 8 - Bootstrap 5.3, dark mode, right-to-left, multilingual, no satellite bundles.
 theme: just-the-docs
@@ -21,17 +21,15 @@ exclude:
   - vendor/
 # Sidebar order: sections in reading order, pages by title within a section.
 defaults:
-  - scope: { path: "" }
-    values: { render_with_liquid: false }
   - scope: { path: "getting-started" }
-    values: { nav_order: 1 }
+    values: { nav_order: 1, render_with_liquid: false }
   - scope: { path: "how-to" }
-    values: { nav_order: 2 }
+    values: { nav_order: 2, render_with_liquid: false }
   - scope: { path: "reference" }
-    values: { nav_order: 3 }
+    values: { nav_order: 3, render_with_liquid: false }
   - scope: { path: "concepts" }
-    values: { nav_order: 4 }
+    values: { nav_order: 4, render_with_liquid: false }
   - scope: { path: "decisions" }
-    values: { nav_order: 5 }
+    values: { nav_order: 5, render_with_liquid: false }
   - scope: { path: "index.md" }
-    values: { nav_order: 0 }
+    values: { nav_order: 0, render_with_liquid: false }
