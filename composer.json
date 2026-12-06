@@ -3,6 +3,7 @@
     "description": "A modern, documented admin generator for Symfony: Bootstrap 5, dark mode, right-to-left, multilingual, no satellite bundles.",
     "type": "symfony-bundle",
     "license": "MIT",
+    "homepage": "https://ajroudsoftwares.github.io/admin-bundle/",
     "keywords": [
         "symfony",
         "admin",
@@ -17,6 +18,11 @@
             "homepage": "https://ajroudsoftwares.tn"
         }
     ],
+    "support": {
+        "docs": "https://ajroudsoftwares.github.io/admin-bundle/",
+        "issues": "https://github.com/AjroudSoftwares/admin-bundle/issues",
+        "source": "https://github.com/AjroudSoftwares/admin-bundle"
+    },
     "require": {
         "ext-intl": "*",
         "php": ">=8.5",

@@ -20,7 +20,7 @@ Then follow [Installation](docs/getting-started/installation.md): one config fil
 
 ## Documentation
 
-- [Documentation map](docs/index.md): every page with a one-line summary (also published as a website by GitHub Pages from `docs/`).
+- [Documentation map](docs/index.md): every page with a one-line summary (also published as a website: https://ajroudsoftwares.github.io/admin-bundle/).
 - [llms.txt](llms.txt): the same index for AI agents; [llms-full.txt](llms-full.txt) has everything in one file.
 - [AGENTS.md](AGENTS.md): how to work on the bundle (commands, rules, playbooks).
 

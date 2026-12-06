@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## Unreleased
 
+## 0.1.5 - 2026-12-06
+
+### Changed
+- `composer.json` and the README link the docs website (https://ajroudsoftwares.github.io/admin-bundle/).
+
 ## 0.1.4 - 2026-12-06
 
 ### Fixed
