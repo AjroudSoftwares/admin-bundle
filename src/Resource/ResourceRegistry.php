@@ -15,7 +15,7 @@ use Symfony\Contracts\Service\ResetInterface;
 
 /**
  * Every admin of the app. Metadata comes from the container (compiled from #[AsAdmin]); admin objects are created
- * on first use, and their fields() / configure() run once per request.
+ * on first use, and their fields() / configure() run once per request, followed by those of their extensions.
  *
  * @internal
  */
@@ -27,7 +27,7 @@ final class ResourceRegistry implements ResetInterface
     private array $resources = [];
 
     /**
-     * @param list<array{name: string, entity: class-string, label: string, singular: string, icon: ?string, group: ?string, role: ?string, order: int, serviceId: string, actions: list<array{name: string, method: string, scope: string, label: string, icon: ?string, confirm: bool, role: ?string, style: string}>}> $metadata
+     * @param list<array{name: string, entity: class-string, label: string, singular: string, icon: ?string, group: ?string, role: ?string, order: int, serviceId: string, extensions?: list<string>, actions: list<array{name: string, method: string, scope: string, label: string, icon: ?string, confirm: bool, role: ?string, style: string, extension?: ?string}>}> $metadata
      */
     public function __construct(
         array $metadata,
@@ -62,11 +62,21 @@ final class ResourceRegistry implements ResetInterface
         \assert($admin instanceof Admin);
 
         $fields = new Fields($this->classMetadata($metadata->entity), $this->guesser, $this->translations->translatableFields($metadata->entity));
-        $admin->fields($fields);
         $config = new AdminConfig();
+        $extensions = [];
+        foreach ($metadata->extensions as $id) {
+            $extension = $this->admins->get($id);
+            \assert($extension instanceof AdminExtension);
+            $extensions[$id] = $extension;
+        }
+        $admin->fields($fields);
         $admin->configure($config);
+        foreach ($extensions as $extension) {
+            $extension->fields($fields);
+            $extension->configure($config);
+        }
 
-        return $this->resources[$name] = new AdminResource($metadata, $admin, $fields->lock(), $config->lock());
+        return $this->resources[$name] = new AdminResource($metadata, $admin, $fields->lock(), $config->lock(), $extensions);
     }
 
     /** The admin managing this entity class (exactly, else a parent class), if any. */

@@ -8,6 +8,7 @@ use AjroudSoftwares\AdminBundle\Field\Field;
 use AjroudSoftwares\AdminBundle\Resource\AdminResource;
 use AjroudSoftwares\AdminBundle\Resource\ResourceMetadata;
 use Symfony\Component\Translation\TranslatorBagInterface;
+use Symfony\Contracts\Translation\TranslatableInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -43,6 +44,17 @@ final readonly class LabelTranslator
     public function text(string $label): string
     {
         return $this->translator->trans($label);
+    }
+
+    /** Label of an enum case: its translation (TranslatableInterface), its label() method, or the humanized case. */
+    public function enum(\UnitEnum $case): string
+    {
+        if ($case instanceof TranslatableInterface) {
+            return $case->trans($this->translator, $this->translator->getLocale());
+        }
+        $label = method_exists($case, 'label') ? $case->label() : null;
+
+        return \is_string($label) ? $label : self::humanize($case->name);
     }
 
     public static function humanize(string $name): string

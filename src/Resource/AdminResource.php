@@ -16,14 +16,26 @@ use AjroudSoftwares\AdminBundle\Field\Page;
 final readonly class AdminResource
 {
     /**
-     * @param list<Field> $fields
+     * @param list<Field>                   $fields
+     * @param array<string, AdminExtension> $extensions by service id
      */
     public function __construct(
         public ResourceMetadata $metadata,
         public Admin $admin,
         public array $fields,
         public AdminConfig $config,
+        public array $extensions = [],
     ) {
+    }
+
+    /** The object whose method runs an action: the admin, or the extension that declared it. */
+    public function actionTarget(ActionMetadata $action): Admin|AdminExtension
+    {
+        if ($action->extension === null) {
+            return $this->admin;
+        }
+
+        return $this->extensions[$action->extension] ?? throw new \LogicException(\sprintf('Admin extension "%s" is not loaded for admin "%s".', $action->extension, $this->name()));
     }
 
     public function name(): string

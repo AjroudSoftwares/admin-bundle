@@ -124,6 +124,25 @@ final class ActionsTest extends WebTestCase
         $this->assertSelectorNotExists('select[name="entity[category]"] option[selected][value="999999"]', 'unknown ids are ignored');
     }
 
+    public function testExtensionAddsAFieldAndAnActionToAnotherAdmin(): void
+    {
+        // docs/examples/src/Admin/CategoryPublishingExtension.php extends CategoryAdmin.
+        $guides = $this->em()->getRepository(\App\Entity\Category::class)->findOneBy(['name' => 'Guides']);
+        $id = $guides?->getId();
+        $this->browser->request('GET', "/admin/category/$id/edit");
+        $this->assertSelectorTextContains('form', 'Shown in the article list.');
+
+        $crawler = $this->browser->request('GET', "/admin/category/action/publish-drafts?id=$id");
+        $this->assertResponseIsSuccessful();
+        $this->browser->submit($crawler->filter('.admin-confirm form')->form());
+        $this->assertResponseRedirects();
+        $this->browser->followRedirect();
+        $this->assertSelectorTextContains('.admin-toast', 'drafts published in "Guides"');
+        $this->em()->clear();
+        $drafts = $this->em()->getRepository(Article::class)->findBy(['category' => $id, 'status' => ArticleStatus::Draft]);
+        $this->assertSame([], $drafts);
+    }
+
     public function testActionsNeedTheAdminRole(): void
     {
         $this->browser->setServerParameters(['PHP_AUTH_USER' => 'editor', 'PHP_AUTH_PW' => 'editor']);

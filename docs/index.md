@@ -23,6 +23,7 @@ Admin generator for Symfony 8: Bootstrap 5.3, dark mode, right-to-left, multilin
 - [Build the dashboard](how-to/build-the-dashboard.md): Fill the admin home page with stat cards (with trend), Chart.js charts, latest-record tables and links, each loading on its own.
 - [Create an admin](how-to/create-an-admin.md): Give an entity list, create, edit, detail and delete pages with one class, from zero configuration to custom fields, sorting and scope.
 - [Customize the theme](how-to/customize-theme.md): Set the brand color in config, then adjust spacing, fonts and dark-mode colors with --admin-* CSS variables, without a build.
+- [Extend an admin](how-to/extend-an-admin.md): Add fields, settings and action buttons to an admin you don't own (another bundle's, or the app's from an optional bundle) with
 - [Migrate from Sonata Admin](how-to/migrate-from-sonata.md): Replace SonataAdminBundle screen by screen - concept map, admin class translation, pages, dashboard blocks, routes, removal steps and deploy pitfalls.
 - [Override templates](how-to/override-templates.md): Change any part of the admin (layout, one page of one admin, how one field is displayed) by overriding one Twig block or one small template.
 - [Translate fields](how-to/translate-fields.md): Edit translatable fields (Gedmo Translatable) as language tabs, choose the content languages, and use the rich-text editor.
@@ -58,3 +59,4 @@ Admin generator for Symfony 8: Bootstrap 5.3, dark mode, right-to-left, multilin
 - [0006: Documentation for people and AI agents](decisions/0006-docs-for-people-and-agents.md): Why the docs have AGENTS.md and llms.txt entry points, one kind of page per question, tested examples and generated reference.
 - [0007: Own dialogs instead of Turbo Frames](decisions/0007-own-dialogs.md): Why pages open in dialogs with a small built-in script and a bare layout, instead of depending on Turbo.
 - [0008: Docs website built with Jekyll 4 by a workflow](decisions/0008-docs-site-jekyll-4.md): Why the docs website is built by a GitHub Actions workflow with Liquid turned off, instead of GitHub Pages' own Jekyll 3 build.
+- [0009: What 1.0 promises (backward compatibility)](decisions/0009-what-1-0-promises.md): What Semantic Versioning covers from 1.0 (documented PHP API, attributes, field options, config, routes, Twig blocks and functions, translation keys), what it does not, and how things are deprecated.

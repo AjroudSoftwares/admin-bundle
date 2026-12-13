@@ -15,7 +15,9 @@ Classes listed here follow semantic versioning. Classes marked `@internal` in th
 |---|---|---|
 | `AjroudSoftwares\AdminBundle\Attribute\AsAdmin` | Attribute turning a class into an admin | [Admin class](admin-class.md#asadmin) |
 | `AjroudSoftwares\AdminBundle\Resource\Admin` | Base class: `fields()`, `configure()`, `query()`, `createEntity()` | [Admin class](admin-class.md#admin-methods) |
-| `AjroudSoftwares\AdminBundle\Field\Fields` | The field list passed to `fields()`: `add()`, `guess()`, `remove()` and one method per type (`text()`, `relation()`…) | [Field types](field-types.md) |
+| `AjroudSoftwares\AdminBundle\Attribute\AsAdminExtension` | Attribute turning a class into an extension of an admin you don't own | [Extend an admin](../how-to/extend-an-admin.md) |
+| `AjroudSoftwares\AdminBundle\Resource\AdminExtension` | Base class of an extension: `fields()`, `configure()`, plus `#[AsAction]` methods | [Extend an admin](../how-to/extend-an-admin.md) |
+| `AjroudSoftwares\AdminBundle\Field\Fields` | The field list passed to `fields()`: `add()`, `get()`, `guess()`, `remove()` and one method per type (`text()`, `relation()`…) | [Field types](field-types.md) |
 | `AjroudSoftwares\AdminBundle\Field\Field` | One field and its options | [Field options](field-options.md) |
 | `AjroudSoftwares\AdminBundle\Field\FieldType` | Enum of field types | [Field types](field-types.md) |
 | `AjroudSoftwares\AdminBundle\Field\Page` | Enum: `Index`, `Detail`, `Form`, `Filter` (`Field::isOn(Page)`) | |

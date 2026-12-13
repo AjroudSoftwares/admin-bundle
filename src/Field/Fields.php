@@ -53,6 +53,12 @@ final class Fields
         return $this;
     }
 
+    /** A field declared earlier, to change its options (typically from an admin extension), or null. */
+    public function get(string $name): ?Field
+    {
+        return $this->fields[$name] ?? null;
+    }
+
     public function id(string $name = 'id'): Field
     {
         return $this->add($name, FieldType::Id);

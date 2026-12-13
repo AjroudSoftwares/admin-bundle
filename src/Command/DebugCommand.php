@@ -118,7 +118,7 @@ final readonly class DebugCommand
         }
 
         return [
-            'admin' => ['name' => $name, 'class' => $resource->admin::class, 'entity' => $metadata->entity, 'label' => $metadata->label, 'singular' => $metadata->singular, 'group' => $metadata->group, 'role' => $metadata->role, 'per_page' => $resource->config->getPerPage(), 'default_sort' => ($resource->config->sortField() ?? 'identifier') . ' ' . $resource->config->sortDirection()],
+            'admin' => ['name' => $name, 'class' => $resource->admin::class, 'entity' => $metadata->entity, 'label' => $metadata->label, 'singular' => $metadata->singular, 'group' => $metadata->group, 'role' => $metadata->role, 'per_page' => $resource->config->getPerPage(), 'default_sort' => ($resource->config->sortField() ?? 'identifier') . ' ' . $resource->config->sortDirection(), 'extensions' => implode(', ', array_map(static fn (object $e): string => $e::class, array_values($resource->extensions)))],
             'fields' => $fields,
             'actions' => $actions,
             'templates' => array_map(fn (string $page): array => ['page' => $page, 'candidates' => $this->templates->candidates($page, $name)], ['crud/index.html.twig', 'crud/form.html.twig', 'crud/detail.html.twig', 'crud/delete.html.twig']),

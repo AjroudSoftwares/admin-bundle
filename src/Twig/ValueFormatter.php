@@ -20,16 +20,17 @@ final readonly class ValueFormatter
     ) {
     }
 
-    /** Label of a choice value: the configured label, the enum's label() method, or the humanized enum case. */
+    /**
+     * Label of a choice value: the configured label; for an enum, its translation (TranslatableInterface), its
+     * label() method, or the humanized case.
+     */
     public function choice(Field $field, mixed $value): string
     {
         if (is_iterable($value)) { // a multiple choice (a JSON or simple_array column)
             return implode(', ', array_map(fn (mixed $item): string => $this->choice($field, $item), [...$value]));
         }
-        if ($value instanceof \BackedEnum) {
-            $label = method_exists($value, 'label') ? $value->label() : null;
-
-            return \is_string($label) ? $label : LabelTranslator::humanize($value->name);
+        if ($value instanceof \UnitEnum) {
+            return $this->labels->enum($value);
         }
         $choices = $field->getChoices();
         $key = \is_scalar($value) ? (string) $value : '';

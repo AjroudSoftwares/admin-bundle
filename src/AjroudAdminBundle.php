@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace AjroudSoftwares\AdminBundle;
 
 use AjroudSoftwares\AdminBundle\Attribute\AsAdmin;
+use AjroudSoftwares\AdminBundle\Attribute\AsAdminExtension;
 use AjroudSoftwares\AdminBundle\Config\AdminSettings;
 use AjroudSoftwares\AdminBundle\Dashboard\DashboardInterface;
 use AjroudSoftwares\AdminBundle\DependencyInjection\AdminPass;
@@ -33,6 +34,9 @@ final class AjroudAdminBundle extends AbstractBundle
         // Any service whose class has #[AsAdmin] becomes an admin (with autoconfiguration, i.e. by default).
         $container->registerAttributeForAutoconfiguration(AsAdmin::class, static function (ChildDefinition $definition): void {
             $definition->addTag(AdminPass::TAG);
+        });
+        $container->registerAttributeForAutoconfiguration(AsAdminExtension::class, static function (ChildDefinition $definition): void {
+            $definition->addTag(AdminPass::EXTENSION_TAG);
         });
         $container->registerForAutoconfiguration(DashboardInterface::class)->addTag('ajroud_admin.dashboard');
         $container->addCompilerPass(new AdminPass());

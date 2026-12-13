@@ -24,7 +24,7 @@ Generated from `FieldType`. The display template is resolved as described in [te
 | `money` | `$fields->money()` | An amount in a currency: a fixed code (currency: 'EUR') or another property of the record (currencyField: 'currency'). | `NumberType` | equals the number | `field/money.html.twig` |
 | `percent` | `$fields->percent()` | A fraction shown and edited as a percentage (0.19 is 19 %). | `PercentType` | equals the number | `field/percent.html.twig` |
 | `boolean` | `$fields->boolean()` | Yes/no, shown as a badge and edited with a switch. | `CheckboxType` | yes / no | `field/boolean.html.twig` |
-| `choice` | `$fields->choice()` | One value among a fixed list (an array of value => label, or a backed enum). | `ChoiceType` | equals the chosen value | `field/choice.html.twig` |
+| `choice` | `$fields->choice()` | One value among a fixed list (an array of value => label, or a backed enum; an enum implementing TranslatableInterface is shown translated). | `ChoiceType` | equals the chosen value | `field/choice.html.twig` |
 | `date` | `$fields->date()` | A date, formatted for the locale; edited with the browser date picker. | `DateType` | between two dates (both optional) | `field/date.html.twig` |
 | `datetime` | `$fields->dateTime()` | A date and time, formatted for the locale; edited with the browser picker. | `DateTimeType` | between two dates (both optional) | `field/datetime.html.twig` |
 | `relation` | `$fields->relation()` | A link to other entities (many-to-one, or many-to-many with multiple()); shown with links to their admin. | `EntityType` | is (or, for multiple(), includes) the chosen record | `field/relation.html.twig` |

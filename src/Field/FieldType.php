@@ -49,7 +49,7 @@ enum FieldType: string
             self::Money => 'An amount in a currency: a fixed code (currency: \'EUR\') or another property of the record (currencyField: \'currency\').',
             self::Percent => 'A fraction shown and edited as a percentage (0.19 is 19 %).',
             self::Boolean => 'Yes/no, shown as a badge and edited with a switch.',
-            self::Choice => 'One value among a fixed list (an array of value => label, or a backed enum).',
+            self::Choice => 'One value among a fixed list (an array of value => label, or a backed enum; an enum implementing TranslatableInterface is shown translated).',
             self::Date => 'A date, formatted for the locale; edited with the browser date picker.',
             self::DateTime => 'A date and time, formatted for the locale; edited with the browser picker.',
             self::Relation => 'A link to other entities (many-to-one, or many-to-many with multiple()); shown with links to their admin.',

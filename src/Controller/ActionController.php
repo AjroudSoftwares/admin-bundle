@@ -162,9 +162,10 @@ final readonly class ActionController
     /** @param list<object> $records */
     private function call(AdminResource $resource, ActionMetadata $definition, array $records): ActionResult
     {
-        $callable = [$resource->admin, $definition->method];
+        $target = $resource->actionTarget($definition);
+        $callable = [$target, $definition->method];
         if (!\is_callable($callable)) {
-            throw new \LogicException(\sprintf('Action method %s::%s() is missing.', $resource->admin::class, $definition->method));
+            throw new \LogicException(\sprintf('Action method %s::%s() is missing.', $target::class, $definition->method));
         }
         $result = match ($definition->scope) {
             ActionScope::Row => $callable($records[0]),
@@ -172,7 +173,7 @@ final readonly class ActionController
             ActionScope::Page => $callable(),
         };
         if (!$result instanceof ActionResult) {
-            throw new \LogicException(\sprintf('Action %s::%s() must return an ActionResult.', $resource->admin::class, $definition->method));
+            throw new \LogicException(\sprintf('Action %s::%s() must return an ActionResult.', $target::class, $definition->method));
         }
         $this->lists->manager($resource)->flush(); // changes made by the action on its records
 
