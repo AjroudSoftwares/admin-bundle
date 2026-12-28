@@ -9,6 +9,7 @@ use AjroudSoftwares\AdminBundle\Field\Field;
 use AjroudSoftwares\AdminBundle\Field\FieldType;
 use AjroudSoftwares\AdminBundle\Form\FormErrors;
 use AjroudSoftwares\AdminBundle\Form\CrudFormFactory;
+use AjroudSoftwares\AdminBundle\Publishing\ApprovalGuard;
 use AjroudSoftwares\AdminBundle\Publishing\LiveGuard;
 use AjroudSoftwares\AdminBundle\Publishing\RevisionRecorder;
 use AjroudSoftwares\AdminBundle\Resource\AdminResource;
@@ -41,6 +42,7 @@ final readonly class CsvImporter
         private ValueReader $values,
         private TranslatorInterface $translator,
         private ?LiveGuard $guard = null,
+        private ?ApprovalGuard $approvals = null,
         private ?RevisionRecorder $revisions = null,
     ) {
     }
@@ -147,6 +149,7 @@ final readonly class CsvImporter
                     continue;
                 }
                 ++$result['valid'];
+                $this->approvals?->reopen($resource, $entity, $creating ? [] : $this->approvals->ended($resource, $entity, $form));
                 $hooks = $save ? [$resource->admin, ...array_values($resource->extensions)] : [];
                 foreach ($hooks as $hook) {
                     $hook->beforeSave($entity, $creating);

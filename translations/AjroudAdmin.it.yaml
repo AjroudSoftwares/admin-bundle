@@ -304,6 +304,7 @@ publishing:
   card:
     title: "Pubblicazione"
     no_text: "Ancora nessun testo in questa lingua."
+    returned: "%user% ha modificato questo contenuto il %date%, dopo l’approvazione. Rileggilo prima di pubblicarlo."
   change:
     title: "Modifiche in attesa di approvazione"
     help: "Queste modifiche riguardano contenuti pubblicati. Aprine una per leggerla nel modulo: online non cambia nulla finché non salvi."
@@ -314,6 +315,7 @@ publishing:
   flash:
     done: "\"%item%\" (%locale%): %place%."
     held: "La tua modifica di \"%item%\" attende una persona che può pubblicare. Ciò che è online non è cambiato."
+    returned: "\"%item%\" torna in revisione: era approvato o pianificato e lo hai modificato."
     discarded: "Modifica scartata."
   error:
     language: "Non c’è uno stato per la lingua \"%locale%\"."
@@ -370,6 +372,7 @@ publishing:
     cancelled: "Non è più programmato."
     past: "Scegli un momento futuro."
     failed: "Non eseguito: %error%"
+    changed: "Annullato: %user% ha modificato il contenuto dopo la pianificazione. Rileggilo, poi pianificalo di nuovo."
     crashed: "Si è verificato un errore; i dettagli sono nel registro."
 editing:
   saved: "Conservato, non ancora salvato"

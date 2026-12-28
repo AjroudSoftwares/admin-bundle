@@ -304,6 +304,7 @@ publishing:
   card:
     title: "Publicación"
     no_text: "Todavía no hay texto en este idioma."
+    returned: "%user% cambió este contenido el %date%, después de su aprobación. Vuelva a leerlo antes de publicarlo."
   change:
     title: "Cambios pendientes de aprobación"
     help: "Estos cambios afectan a algo publicado. Abra uno para leerlo en el formulario: nada cambia en línea hasta que guarde."
@@ -314,6 +315,7 @@ publishing:
   flash:
     done: "\"%item%\" (%locale%): %place%."
     held: "Su cambio de \"%item%\" espera a alguien que pueda publicar. Lo que está en línea no ha cambiado."
+    returned: "\"%item%\" vuelve a revisión: estaba aprobado o planificado y usted lo ha cambiado."
     discarded: "Cambio descartado."
   error:
     language: "No hay estado para el idioma \"%locale%\"."
@@ -370,6 +372,7 @@ publishing:
     cancelled: "Ya no está programado."
     past: "Elija un momento futuro."
     failed: "No se hizo: %error%"
+    changed: "Cancelado: %user% cambió el contenido después de planificarlo. Vuelva a leerlo y planifíquelo de nuevo."
     crashed: "Se produjo un error; los detalles están en el registro."
 editing:
   saved: "Conservado, aún sin guardar"

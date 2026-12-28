@@ -8,6 +8,7 @@ use AjroudSoftwares\AdminBundle\Datagrid\ListQuery;
 use AjroudSoftwares\AdminBundle\Field\Field;
 use AjroudSoftwares\AdminBundle\Field\FieldType;
 use AjroudSoftwares\AdminBundle\Form\CrudFormFactory;
+use AjroudSoftwares\AdminBundle\Publishing\ApprovalGuard;
 use AjroudSoftwares\AdminBundle\Publishing\LiveGuard;
 use AjroudSoftwares\AdminBundle\Publishing\RevisionRecorder;
 use AjroudSoftwares\AdminBundle\Resource\AdminResource;
@@ -34,6 +35,7 @@ final readonly class LineImporter
         private PropertyAccessorInterface $properties,
         private TranslatorInterface $translator,
         private ?LiveGuard $guard = null,
+        private ?ApprovalGuard $approvals = null,
         private ?RevisionRecorder $revisions = null,
     ) {
     }
@@ -163,6 +165,7 @@ final readonly class LineImporter
                     continue;
                 }
                 ++$result['valid'];
+                $this->approvals?->reopen($resource, $entity, $creating ? [] : $this->approvals->ended($resource, $entity, $form));
                 $hooks = $save ? [$resource->admin, ...array_values($resource->extensions)] : [];
                 $childHooks = $save ? [$child->admin, ...array_values($child->extensions)] : [];
                 foreach ($hooks as $hook) {
