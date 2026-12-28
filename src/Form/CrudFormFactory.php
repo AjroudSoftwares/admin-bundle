@@ -7,6 +7,7 @@ namespace AjroudSoftwares\AdminBundle\Form;
 use AjroudSoftwares\AdminBundle\Field\Field;
 use AjroudSoftwares\AdminBundle\Field\FieldType;
 use AjroudSoftwares\AdminBundle\Field\Page;
+use AjroudSoftwares\AdminBundle\Publishing\RecordChanges;
 use AjroudSoftwares\AdminBundle\Resource\AdminResource;
 use AjroudSoftwares\AdminBundle\Twig\LabelTranslator;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
@@ -28,6 +29,7 @@ final readonly class CrudFormFactory
         private TranslationFields $translations,
         private UploadFields $uploads,
         private AutocompleteOptions $autocomplete,
+        private ?RecordChanges $changes = null,
     ) {
     }
 
@@ -67,7 +69,10 @@ final readonly class CrudFormFactory
             }
         }
 
-        return $builder->getForm();
+        $form = $builder->getForm();
+        $this->changes?->start($resource, $entity, $form, $creating, $only !== null);
+
+        return $form;
     }
 
     /** @return array<string, mixed> */
@@ -80,6 +85,9 @@ final readonly class CrudFormFactory
         if ($field->getHelp() !== null) {
             $options['help'] = $this->labels->text($field->getHelp());
         }
+        if ($field->hasPath()) {
+            $options['property_path'] = $field->getPath();
+        }
         $options += match ($field->type) {
             FieldType::Textarea => ['attr' => ['rows' => 6]],
             FieldType::List => ['attr' => ['rows' => 4]],
@@ -87,7 +95,11 @@ final readonly class CrudFormFactory
             FieldType::Percent => ['scale' => 2, 'html5' => true],
             FieldType::Boolean => ['required' => false, 'label_attr' => ['class' => 'checkbox-switch']],
             FieldType::Choice => $this->choiceOptions($field),
-            FieldType::Date, FieldType::DateTime => ['widget' => 'single_text', 'input' => $field->isImmutableDate() ? 'datetime_immutable' : 'datetime'],
+            FieldType::Date, FieldType::DateTime => ['widget' => 'single_text', 'input' => match (true) {
+                $field->hasPath() => 'string',
+                $field->isImmutableDate() => 'datetime_immutable',
+                default => 'datetime',
+            }] + ($field->hasPath() && $field->type === FieldType::DateTime ? ['input_format' => 'Y-m-d H:i:s'] : []),
             FieldType::Relation => [
                 'class' => $field->getTargetEntity(),
                 'multiple' => $field->isMultiple(),

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace AjroudSoftwares\AdminBundle\Export;
 
+use AjroudSoftwares\AdminBundle\Block\Blocks;
 use AjroudSoftwares\AdminBundle\Datagrid\ListQuery;
 use AjroudSoftwares\AdminBundle\Field\Field;
 use AjroudSoftwares\AdminBundle\Field\FieldType;
@@ -60,7 +61,7 @@ final readonly class CsvExporter
     /** A field of a record as text: dates in ISO format, choices and relations by their labels, rich text without tags. */
     public function text(object $record, Field $field): string
     {
-        $value = $this->properties->isReadable($record, $field->name) ? $this->properties->getValue($record, $field->name) : null;
+        $value = $this->properties->isReadable($record, $field->getPath()) ? $this->properties->getValue($record, $field->getPath()) : null;
 
         return match (true) {
             $value === null => '',
@@ -69,6 +70,7 @@ final readonly class CsvExporter
             $field->type === FieldType::Choice => $this->formatter->choice($field, $value),
             is_iterable($value) => implode(', ', array_map(fn (mixed $item): string => \is_object($item) ? $this->formatter->record($item) : (\is_scalar($item) ? (string) $item : ''), [...$value])),
             \is_object($value) => $this->formatter->record($value),
+            $field->type === FieldType::Blocks => Blocks::plainText(\is_string($value) ? $value : null),
             \is_scalar($value) => \in_array($field->type, [FieldType::RichText, FieldType::Textarea], true) ? trim(strip_tags((string) $value)) : (string) $value,
             default => '',
         };
