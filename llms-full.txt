@@ -1563,6 +1563,8 @@ An unknown rule or a bad argument is reported before anything runs.
 
 Except for *create*, tick the fields that find existing records (**Existing records are found by**: a reference, an email, a tax id…; text, number, choice and relation fields). A line with an empty key is rejected. An update changes only the fields that have a source, and needs the edit permission (`ADMIN_<NAME>_EDIT`).
 
+**An empty cell leaves the existing value** protects existing records from incomplete files: without it, an empty cell empties the field. It is ticked for a file mapped by hand; in settings and presets it is `"keepFilled": true` (off when absent). New records are not concerned.
+
 **Create missing related records** creates a related record that is not found (a supplier, a client…) through its admin's create form, with the one known field, when the user may create such records in their own admin; otherwise the line is rejected.
 
 ## 5. Documents with lines
@@ -1585,6 +1587,8 @@ The settings of the mapping step (sources, rules, mode, keys) can be saved under
 ```json
 {"admin": "article", "name": "Supplier X", "settings": {"fields": {"title": {"column": "Name", "value": null, "rules": "trim"}, "price": {"column": "Cost", "value": null, "rules": "multiply:2"}}, "mode": "upsert", "keys": ["title"], "createMissing": true}}
 ```
+
+When no profile was chosen, the ready-made one that fits the file's column names (at least three of them, and more than half of the preset's) is proposed above the mapping, with a button to apply it.
 
 To copy or rename a profile, load it and save it under another name.
 
@@ -1667,9 +1671,9 @@ foreach ($this->runner->chunks($resource, $job->header, $job->rows, $job->settin
 }
 ```
 
-`chunks()` keeps the lines of one document together. Import forms carry no CSRF token (the page checks its own), so `run()` works without a session.
+`chunks()` keeps the lines of one document together. To synchronise with another system, pass `run()` a last argument `match: fn (int $row): ?object`, the record you already know for a row (from a table of external ids): it is used before the key fields, and the result's `records` gives the id of the record behind each row, to remember it. Flat rows only. Import forms carry no CSRF token (the page checks its own), so `run()` works without a session.
 
-The page template is `crud/import.html.twig` (blocks `import_upload`, `import_history`, `import_background`, `import_profiles`, `import_mapping`, `import_lines`, `import_options`, `import_result`); override it like any other ([Override templates](override-templates.md)).
+The page template is `crud/import.html.twig` (blocks `import_upload`, `import_history`, `import_background`, `import_suggestion`, `import_profiles`, `import_mapping`, `import_lines`, `import_options`, `import_result`); override it like any other ([Override templates](override-templates.md)).
 
 
 <!-- source: docs/how-to/keep-revisions.md -->
@@ -3825,11 +3829,11 @@ Classes listed here follow semantic versioning. Classes marked `@internal` in th
 | `AjroudSoftwares\AdminBundle\Import\ProfilePresetProvider` | Interface (autoconfigured) of ready-made profiles: `presets()` yields `ProfilePreset`s, listed apart in the profile selects and loaded when no saved profile has their name ([presets](../how-to/import-csv.md#presets)) |
 | `AjroudSoftwares\AdminBundle\Import\ProfilePreset` | One preset: `admin`, `kind`, `name`, `settings`, `description`; `fromArray()` reads a profile file. An import column may list alternatives |
 | `AjroudSoftwares\AdminBundle\Import\PresetDirectory` | A provider reading a folder of profile files (`*.json`, as the profile bar downloads them) |
-| `AjroudSoftwares\AdminBundle\Import\ImportRunner` | `describe(resource)`: what an import can fill, as plain data (fields with label, type and key, lines, modes, rules), for an API or an AI agent; `guess(resource, header)`: settings from column titles; `run(resource, header, rows, settings, save)`: checks or imports rows (flat, or documents with lines), lines numbered by row key; `chunks(resource, header, rows, settings, size)` cuts a table into parts keeping documents whole ([background imports](../how-to/import-csv.md#9-large-files-in-the-background)) |
+| `AjroudSoftwares\AdminBundle\Import\ImportRunner` | `describe(resource)`: what an import can fill, as plain data (fields with label, type and key, lines, modes, rules), for an API or an AI agent; `guess(resource, header)`: settings from column titles; `run(resource, header, rows, settings, save, match = null)`: checks or imports rows (flat, or documents with lines), lines numbered by row key; `match` finds the existing record of a flat row, and the result's `records` has the id of the record behind each row; `chunks(resource, header, rows, settings, size)` cuts a table into parts keeping documents whole ([background imports](../how-to/import-csv.md#9-large-files-in-the-background)) |
 | `AjroudSoftwares\AdminBundle\Import\BackgroundImports` | Interface of a service running large imports away from the request: `maxRows()`, `start(ImportJob)`, `progress(admin)`; `BACKGROUND_FROM` lines and above go there |
 | `AjroudSoftwares\AdminBundle\Import\ImportJob` | An import handed to `start()`: `admin`, `header`, `rows`, `settings`, `file`, `profile`, `user` |
 | `AjroudSoftwares\AdminBundle\Import\ImportProgress` | A background import as the page lists it: `id`, `file`, `user`, `at`, `status` (`RUNNING`, `DONE`, `FAILED`), `total`, `done`, `counts`, `errors`, `error`; `percent()`, `isRunning()` |
-| `AjroudSoftwares\AdminBundle\Import\ImportSettings` | Settings of an import (fields with column, value and rules; mode; keys; lines): `fromArray(data, header)`, `fromForm(form)`, `toArray()` |
+| `AjroudSoftwares\AdminBundle\Import\ImportSettings` | Settings of an import (fields with column, value and rules; mode; keys; lines; `keepFilled`: an empty cell leaves an existing value): `fromArray(data, header)`, `fromForm(form)`, `toArray()` |
 | `AjroudSoftwares\AdminBundle\Import\SessionExchangeStore` | The default for both interfaces (the user's session); your own store can fall back to it before its tables exist |
 
 ## Dashboard
@@ -4190,6 +4194,9 @@ Domain `AjroudAdmin`. Shipped languages: `ar`, `de`, `en`, `es`, `fr`, `it`, `pt
 | `crud.import.modes.skip` | create new records, skip existing ones |
 | `crud.import.keys` | Existing records are found by |
 | `crud.import.create_missing` | Create missing related records (a supplier, a client…) |
+| `crud.import.keep_filled` | An empty cell leaves the existing value |
+| `crud.import.suggested` | This file looks like: %profile%. |
+| `crud.import.suggested_use` | Use this profile |
 | `crud.import.checked_detail` | To create: %created%, to update: %updated%, skipped: %skipped%. |
 | `crud.import.rejected` | Download these lines |
 | `crud.import.not_found` | No existing record matches this line. |
@@ -5045,7 +5052,8 @@ A program finds missing names and pale texts, not whether a name helps. Try new 
 | **0.3.0** | Import and export: CSV and Excel import through the admin's forms (rules, modes, key fields, documents with lines, exact dry run, profiles, presets, history and undo, background imports through `BackgroundImports`), export profiles (related fields, periods, CSV, Excel, JSON), `ImportRunner` and `ProfileExporter` for code, APIs and AI agents | ✅ 0.3.0 (2026-12-19) |
 | **0.7.0** | Access by role (`ajroud_admin.access`), user-defined fields (`Field::path()`), four more interface languages; checked return addresses, files deleted with their records, Arabic search, record and translations saved together. MCP server: AI apps connect with a login, permissions for each admin, drafts and changes held for a person, own tools ([decision 0010](../decisions/0010-mcp-server-in-the-bundle.md)). Publishing: workflow, right to publish, state for each language, history, preview links ([decision 0011](../decisions/0011-publishing-in-the-bundle.md)). Optional features, each with its switch ([decision 0012](../decisions/0012-optional-features.md)): safe editing, scheduled publishing, sources, content blocks, editorial comments, media library, moderation, two-factor login, site search with Meilisearch, MCP resources; checks of accessibility, right-to-left and speed ([Quality checks](quality-checks.md)) | ✅ 0.7.0 (2026-12-28) |
 | **0.7.1** | Fix: changing an approved or planned record without the right to publish ends the approval | ✅ 0.7.1 (2026-12-29) |
-| **1.0** | Stable API under [decision 0009](../decisions/0009-what-1-0-promises.md), after a release has run in production with no API change needed | after 0.7 |
+| **0.8.0** | Imports: the ready-made profile that fits a file is proposed, an empty cell can leave the existing value; `ImportRunner::run()` matches and returns records | ✅ 0.8.0 (2026-12-31) |
+| **1.0** | Stable API under [decision 0009](../decisions/0009-what-1-0-promises.md), after a release has run in production with no API change needed | after 0.8 |
 
 ## Road to 1.0
 

@@ -82,7 +82,7 @@ final readonly class LineImporter
             }
         }
 
-        return $best === null ? $settings : new ImportSettings($settings->fields, $settings->mode, $settings->keys, $settings->createMissing, $best);
+        return $best === null ? $settings : new ImportSettings($settings->fields, $settings->mode, $settings->keys, $settings->createMissing, $best, $settings->keepFilled);
     }
 
     /**
@@ -116,7 +116,7 @@ final readonly class LineImporter
         try {
             foreach (self::groups($header, \array_slice($rows, 0, CsvImporter::MAX_ROWS, true), $settings->lines['group']) as $group) {
                 $first = array_key_first($group);
-                [$data, $problems] = $this->importer->values($resource, $fields, $sources, $group[$first], $settings->createMissing, $track);
+                [$data, $problems, $empty] = $this->importer->values($resource, $fields, $sources, $group[$first], $settings->createMissing, $track);
                 $existing = null;
                 if ($settings->mode !== ImportSettings::CREATE && $problems === []) {
                     [$existing, $problems] = $this->importer->existing($resource, $fields, $settings->keys, $data);
@@ -133,6 +133,9 @@ final readonly class LineImporter
                     continue;
                 }
                 $creating = $existing === null;
+                if (!$creating && $settings->keepFilled) {
+                    $data = array_diff_key($data, array_flip($empty));
+                }
                 $entity = $existing ?? $resource->admin->createEntity($resource->metadata->entity);
                 $form = $this->forms->create($resource, $entity, $creating, csrf: false);
                 $before = $creating ? null : ImportUndo::snapshot($form, array_keys($data));

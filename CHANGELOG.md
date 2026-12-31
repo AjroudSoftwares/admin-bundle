@@ -4,6 +4,18 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 
 ## Unreleased
 
+## 0.8.0 - 2026-12-31
+
+Easier imports. No migration.
+
+### Added
+- **Imports: an empty cell can leave the existing value.** A new option, *An empty cell leaves the existing value*, on for files mapped by hand. Saved profiles keep emptying values until you tick it and save them again; in settings, `keepFilled: true`.
+- **Imports recognise the file.** Without a chosen profile, the ready-made profile that fits the column names is proposed, one click to apply (block `import_suggestion`).
+- `ImportRunner::run()` takes an optional `$match`, which finds the existing record of a row for a caller that knows more than the key fields, and returns `records`, the id of the record behind each row.
+
+### Fixed
+- Imports: a relation to a parent class (Doctrine inheritance) given by its id is found in the admin of any subclass, not only the first.
+
 ## 0.7.1 - 2026-12-29
 
 Update if you use `ajroud_admin.publishing`, then read again what is approved or planned: changes made before the update did not end its approval. No migration.

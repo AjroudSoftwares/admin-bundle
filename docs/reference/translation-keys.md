@@ -66,6 +66,9 @@ Domain `AjroudAdmin`. Shipped languages: `ar`, `de`, `en`, `es`, `fr`, `it`, `pt
 | `crud.import.modes.skip` | create new records, skip existing ones |
 | `crud.import.keys` | Existing records are found by |
 | `crud.import.create_missing` | Create missing related records (a supplier, a client…) |
+| `crud.import.keep_filled` | An empty cell leaves the existing value |
+| `crud.import.suggested` | This file looks like: %profile%. |
+| `crud.import.suggested_use` | Use this profile |
 | `crud.import.checked_detail` | To create: %created%, to update: %updated%, skipped: %skipped%. |
 | `crud.import.rejected` | Download these lines |
 | `crud.import.not_found` | No existing record matches this line. |
